@@ -1,0 +1,192 @@
+<div class="row mt-5">
+  <div class="col-12" style="position: relative;">
+      <div style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);">
+          <p class="m-5 mt-5" style="color: rgba(53, 50, 50, 0.883);">{{ currentDate | date: 'MMMM d, y - EEEE' }}</p>
+      </div>
+      <div style="background-color: #f1e8e8; display: flex; align-items: center; justify-content: center; height: 100px;">
+          <img src="../../assets/images/logo (2).png" style="height: 50px; width: 50px; margin-right: 10px;" alt="">
+          <div>
+            <h1 style="margin: 0; display: inline;" class="animate__animated animate__zoomIn">Hindupulse</h1>
+
+          </div>
+      </div>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col-12">
+      <!-- <div style="display: flex; justify-content: space-evenly;">
+          <p>Cultural</p>
+          <p>Trade</p>
+          <p>sports</p>
+            <p>Worldnews</p>
+          <p>Aritcals</p>
+          <p>others</p>
+      </div> -->
+
+      <!-- <ul class="navbar-nav d-flex flex-row flex-grow-1 pe-3" style="font-size: 14px;">
+        <li class="nav-item" *ngFor="let newscategory of newscategories">
+            <label
+                (click)="onCategoryClicks(newscategory._id, newscategory.name)"
+                [ngClass]="{'highlight': newscategory._id === selectedCategoryId, 'default-color': newscategory._id !== selectedCategoryId}"
+                class="nav-link py-2"
+            >
+                <p style="margin-left: 30px;">{{newscategory.name}}</p>
+            </label>
+        </li>
+    </ul> -->
+    
+    
+  </div>
+</div>
+
+<div class="container-fluid custom-container">
+  <div class="row">
+    <div class="col-2 custom-column mt-3">
+      <!-- Left Column Content -->
+      <!-- <app-add-space></app-add-space> -->
+       <app-addspaceright></app-addspaceright>
+    </div>
+    <div class="col-md-8 " style="padding: 10px;">
+      <div class="row">
+        <ng-container>
+            <div *ngFor="let category of getCategorie()">
+                <div  style="cursor: pointer;">
+                  <div *ngFor="let newsItem of newsdatas[category]"  class="news-card-container">
+                    <!-- <div class="card mb-3" style="width: 100%;border-color: rgb(229, 213, 207); box-shadow: 0 2px 5px rgba(49, 43, 38, 0.929);"> -->
+                      <div class="card-body">
+                        <!-- <h4 class="category-title">{{ category }}</h4> -->
+                        <h4 class="news-headline">{{ newsItem?.headline }}</h4>
+                        <a (click)="onCategoryClick(newsItem?.category_id)">
+                        <img [src]="newsItem?.image_location ? 'data:image/jpeg;base64,' + newsItem?.image_location : 'assets/modi.jpg'" class="d-block w-100 news-image" alt="{{ newsItem?.headline }}" style="max-height: 300px; width: 100%; object-fit: cover;">
+                        </a>
+                        <p style="font-size: 20px;">{{ newsItem?.short_desc}}</p>
+                        <p style="text-align: right;font-size: 13px;"><b>{{newsItem?.posted_time_ago}}</b></p> 
+                      </div>
+                    <!-- </div> -->
+                  </div>
+                </div>
+              </div> 
+          </ng-container>
+         
+          <ng-container>
+            <div class="col-md-12 card-custom mt-5">
+                  <div class="row">
+                    <div *ngFor="let category of getCategories()" class="col-lg-4 mb-3">
+                      <div *ngFor="let newsItem of newsdatas[category]">
+                        <!-- <div class="card mb-3" style="height: 400px; box-shadow: 0 2px 5px rgba(49, 43, 38, 0.929);"> -->
+                          <div class="card-body">
+                            <h4 class="news-headline">{{ newsItem?.headline }}</h4>
+                            <a (click)="onCategoryClick(newsItem?.category_id)">
+                              <img [src]="newsItem?.image_location ? 'data:image/jpeg;base64,' + newsItem?.image_location : 'assets/modi.jpg'" class="d-block w-100 news-image" alt="{{ newsItem?.headline }}" style="max-height: 200px; object-fit: cover;">
+                            </a>
+                            <p  style="font-size: 16px; height: 100px;">{{ newsItem?.short_desc}}</p>
+                            <p style="text-align: right;font-size: 13px;">{{newsItem?.posted_time_ago}}</p>   
+                          </div>
+                        <!-- </div> -->
+                      </div>
+                      <!-- <hr> -->
+                    </div>
+                    <div class="col-12">
+                      <hr style="border: 1px solid #494747;">
+                    </div>
+                  </div>
+            </div>
+          </ng-container>
+          <div class="col-12">
+            <!-- <app-newspaperad></app-newspaperad> -->
+             <app-add-space></app-add-space>
+             
+          </div>
+          <ng-container>
+              <div class="col-md-12 card-custom mt-5">
+                <div class="row">
+                <div *ngFor="let category of getCategories()" class="col-lg-6 mb-3">
+                  <div *ngFor="let newsItem of newsdatas[category]" class="news-card-container">
+                <!-- <div class="card" style="border-color: rgb(229, 213, 207); "> -->
+                   <div class="card-body">
+                    <h4 class="news-headline">{{ newsItem?.headline }}</h4>
+                    <div class="text-wrapper">
+                        <div class="text-section">
+                            <p>{{ newsItem?.short_desc }}</p>
+                        </div>
+                        <div class="imag                 e-section">
+                          <a (click)="onCategoryClick(newsItem?.category_id)">
+                            <img [src]="newsItem?.image_location ? 'data:image/jpeg;base64,' + newsItem?.image_location : 'assets/modi.jpg'" class="d-block w-100 news-image" alt="{{ newsItem?.headline }}" style="max-height: 200px; object-fit: cover;">
+                          </a>
+                          <p>{{ newsItem?.desc | slice:0:200 }}</p>
+                        </div>
+                        <div class="text-section">
+                            <p *ngIf="newsItem?.desc.length > 200">{{ (newsItem?.desc | slice:200) }}</p>
+                            <p style="text-align: right;font-size: 13px;">{{newsItem?.posted_time_ago}}</p>  
+                        </div>
+                    </div>
+                </div>
+                <!-- </div> -->               
+              </div>
+            </div>
+            <div class="col-12">
+              <hr style="border: 1px solid #494747;">
+            </div>
+            </div>
+            </div>
+        </ng-container>
+       
+        <ng-container *ngFor="let newsItem of subcategoriesdata">
+          <div class="col-lg-4 mt-4">
+            <div class=" news-card" style="height: 400px;">
+              <p class="card-title" style="text-align: center;">{{newsItem.news_sub_category_name}}</p>
+              <img [src]="newsItem.image_location ? 'data:image/jpeg;base64,' + newsItem.image_location : 'assets/modi.jpg'" class="card-img-top" [alt]="newsItem.headline" style="padding: 5px; max-height: 200px;">
+              <div class="card-body">
+                <h5 class="card-title">{{ newsItem.headline }}</h5>
+                <p class="card-text">{{ newsItem.short_desc }}</p>
+                <p style="text-align: right;font-size: 13px;">{{newsItem?.posted_time_ago}}</p>  
+              </div>
+            </div>
+            <div class="col-12">
+              <hr>
+            </div>
+          </div>
+        </ng-container>
+
+            
+
+      </div>
+  </div>
+    <div class="col-2 custom-column">
+      <app-photoad></app-photoad>
+      
+      <!-- <app-trendingnews></app-trendingnews> -->
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- 
+<ng-container>
+  <div class="container">
+    <div class="card" style="border-color: rgb(229, 213, 207); box-shadow: 0 2px 5px rgba(49, 43, 38, 0.929);">
+        <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Commodi, inventore?</h1>
+        <div class="text-wrapper">
+            <div class="text-section">
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor. Suspendisse dictum feugiat nisl ut dapibus. Mauris iaculis porttitor posuere. Praesent id metus massa, ut blandit odio. Proin quis tortor orci. Etiam at risus et justo dignissim congue. Donec congue lacinia dui, a porttitor lectus condimentum laoreet. Nunc eu ullamcorper orci. Quisque eget odio ac lectus vestibulum faucibus eget in metus. In pellentesque faucibus vestibulum. Nulla at nulla justo, eget luctus tortor. Nulla facilisi. Duis aliquet egestas purus in blandit.
+                </p>
+            </div>
+            <div class="image-section">
+                <img src="https://via.placeholder.com/150" class="image-center" alt="Example Image">
+                <p> Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maxime commodi, voluptates repellendus sequi itaque dolorem modi voluptas quas, necessitatibus laboriosam vero nostrum id, ratione quo aliquid atque fugiat aut fuga!Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem minus aut iste in repudiandae nihil doloremque sit numquam deserunt veritatis itaque tempore, atque amet ipsum ea praesentium expedita delectus molestiae? Consequuntur sapiente excepturi minima voluptate minus! Recusandae itaque mollitia labore minima optio autem, libero animi incidunt sit adipisci magni ab?</p>
+            </div>
+            <div class="text-section">
+                <p>
+                    Curabitur vulputate, ligula lacinia scelerisque tempor, lacus lacus ornare ante, ac egestas est urna sit amet arcu. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed molestie augue sit amet leo consequat posuere. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Proin vel ante a orci tempus eleifend ut et magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean ut gravida lorem.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</ng-container> -->

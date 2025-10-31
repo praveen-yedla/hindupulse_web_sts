@@ -1,0 +1,228 @@
+
+<div class="container" style="margin-bottom: 20px;">
+    <div class="row">
+      <div class="col-md-2" style="margin-top: 0px;">
+        <app-addspaceright class="d-none d-md-block"></app-addspaceright>
+      </div>
+      <div class="col-md-8" [ngStyle]="{'height': responsiveHeight, 'overflow': 'auto'}">
+     <ng-template [ngIf]="displayName === 'Addnews'">
+      <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+      type="ball-spin-clockwise">
+    </ngx-spinner>
+          <div style="margin-top: 50px;">
+            <div class="card">
+              <div class="card-header" style="background-color: orange;">
+                <h5 class="card-title" style="text-align: center;">Add News</h5>
+              </div>
+              <div class="card-body">
+                <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+                  <div class="mb-2">
+                    <label for="headline" class="form-label">Headline*</label>
+                    <input type="text" id="headline" formControlName="headline" class="form-control"  placeholder="Enter the Headline"
+                          [class.is-invalid]="postForm.get('headline')?.touched && postForm.get('headline')?.invalid" />
+                  </div>
+                  <div class="mb-2">
+                    <label for="short_desc" class="form-label">Short Description*</label>
+                    <input type="text" id="short_desc" formControlName="short_desc" class="form-control"  placeholder="Enter the Short Description"
+                          [class.is-invalid]="postForm.get('short_desc')?.touched && postForm.get('short_desc')?.invalid" />
+                  </div>
+        
+                  <div class="mb-2">
+                    <label for="category" class="form-label">Category*</label>
+                    <select class="form-control" id="category" formControlName="category_id"
+                            (change)="onCategoryChange($event)"
+                            [class.is-invalid]="postForm.get('category_id')?.touched && postForm.get('category_id')?.invalid">
+                            <option value="" disabled selected>Select the Category</option>
+                      <option *ngFor="let option of combinedCategoryOptions" [value]="option.value">{{ option.label }}</option>
+                    </select>
+                  </div>
+  
+                  
+                  <div class="mb-2">
+                    <label for="location" class="form-label">Location*</label>
+                    <input type="text" id="location" formControlName="location" class="form-control" placeholder="Enter the Location"
+                          [class.is-invalid]="postForm.get('location')?.touched && postForm.get('location')?.invalid" />
+                  </div>
+                  
+  
+                  <div class="mb-2">
+                    <label for="language" class="form-label">Language</label>
+                    <select id="language" (change)="onLanguageChange($event)" class="form-select">
+                      <option *ngFor="let language of languages" [value]="language.code">
+                        {{ language.name }}
+                      </option>
+                    </select>
+                  </div>
+                  
+  
+  
+                  <div class="form-group">
+  
+  
+                    <div>
+                      <label for="language" class="form-label">Images*</label>
+                      <p style="color: red;font-weight: bold; font-size: 15px;">Please upload three images.</p>
+                      <nz-upload
+                        nzListType="picture-card"
+                        [(nzFileList)]="bannerFileList"
+                        [nzMultiple]="true"
+                        [nzShowButton]="bannerFileList.length < 3"
+                        (nzChange)="handleBannerFileChange($event)"
+                        [nzAccept]="'image/*'"
+                        (nzRemove)="handleBannerFileRemove($event)"
+                      >
+                        <div >
+                          <i nz-icon nzType="plus"></i>
+                         upload news images
+                        </div>
+                      </nz-upload>
+                      <div *ngIf="postForm.get('image_location')?.touched && postForm.get('image_location')?.invalid" class="text-danger">
+                        Image is required.
+                      </div>
+                      
+                    </div>
+                  </div>
+  
+                  <div class="mb-2">
+                    <label for="desc" class="form-label">Description*</label><span>(News/event)</span>
+                    <textarea id="desc" formControlName="desc" class="form-control" placeholder="Enter the Description"
+                        [class.is-invalid]="postForm.get('desc')?.touched && postForm.get('desc')?.invalid"></textarea>
+                  </div>
+        
+        
+                  <div class="d-flex justify-content-center">
+                    <button type="submit" class="btn" style="background-color: orange;" >Submit</button>
+                  </div>
+  
+  
+                  
+                </form>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+  
+        <ng-template [ngIf]="displayName === 'submission'">
+          <div style="margin-top: 90px;">
+            <div *ngIf="submittedData" class="card">
+              <div class="card-header" style="background-color: orange;">
+                <h5 class="card-title" style="text-align: center;">Posted News</h5>
+              </div>
+              <div class="card-body">
+                <div class="text-end">
+                  <button (click)="updatedform()" ><i class="fa fa-edit" style="font-size:16px"></i></button>
+                </div>
+        
+  
+  
+                <div class="d-flex flex-row justify-content-center align-items-start">
+                  <div class="p-3">
+                    <img *ngIf="submittedData.image_location[0]" [src]="'data:image/jpeg;base64,' + submittedData.image_location[0]" 
+                         style="width: 500px; height: 250px;" alt="Main Image">
+                  </div>
+                  <div class="d-flex flex-column gap-3 mt-3">
+                    <div>
+                      <img *ngIf="submittedData.image_location[1]" [src]="'data:image/jpeg;base64,' + submittedData.image_location[1]" 
+                           style="height: 118px; width: 150px;" alt="First Small Image">
+                    </div>
+                    <div>
+                      <img *ngIf="submittedData.image_location[2]" [src]="'data:image/jpeg;base64,' + submittedData.image_location[2]" 
+                           style="height: 118px; width: 150px;" alt="Second Small Image">
+                    </div>
+                  </div>
+                </div>
+                <p><strong>Headline:</strong> {{ submittedData.headline }}</p>
+                <p><strong>Short Description:</strong> {{ submittedData.short_desc }}</p>
+  
+                <p><strong>Description:</strong> {{ submittedData.desc }}</p>
+                <p><strong>Status:</strong> {{ submittedData.status }}</p>
+  
+                <p style="text-align: end;"><strong>Location:</strong> {{ submittedData.location }}</p>
+                <div class="button-container"  style="display: flex;align-items: center;justify-content: center;">
+                  <button (click)="close()" style="background-color: orange;border: none;">Close</button>
+                </div>
+              </div>
+              <p style="font-weight: bold;">"Thank you for your submission! Your news  is currently pending review. Our admin will check it soon, and the status will be updated to 'success' once it's approved."</p>
+            </div>
+          </div>
+        </ng-template>
+        
+  
+        <ng-template [ngIf]="displayName === 'updatedform'">
+  
+          <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+          type="ball-spin-clockwise">
+        </ngx-spinner>
+          <div style="margin-top: 90px;">
+            <div class="card">
+              <div class="card-header" style="background-color: orange;" >
+                <h5 class="card-title" style="text-align: center;">Edit news</h5>
+              </div>
+              <div class="card-body"> 
+                <form [formGroup]="postForm" (ngSubmit)="updateSubmit()">
+                  <div class="mb-2">
+                    <label for="headline" class="form-label">Headline</label>
+                    <input type="text" id="headline" formControlName="headline" class="form-control"
+                          [class.is-invalid]="postForm.get('headline')?.touched && postForm.get('headline')?.invalid" />
+                  </div>
+                  <div class="mb-2">
+                    <label for="short_desc" class="form-label">Short Description*</label>
+                    <input type="text" id="short_desc" formControlName="short_desc" class="form-control"  placeholder="Enter the Short Description"
+                          [class.is-invalid]="postForm.get('short_desc')?.touched && postForm.get('short_desc')?.invalid" />
+                  </div>
+                  <div class="mb-2">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-control" id="category" formControlName="category_id"
+                            (change)="onCategoryChange($event)"
+                            [class.is-invalid]="postForm.get('category_id')?.touched && postForm.get('category_id')?.invalid">
+                      <option *ngFor="let option of combinedCategoryOptions" [value]="option.value">{{ option.label }}</option>
+                    </select>
+                  </div>
+              
+  
+                  <div class="mb-2">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" formControlName="location" class="form-control"
+                          [class.is-invalid]="postForm.get('location')?.touched && postForm.get('location')?.invalid" />
+                  </div>
+  
+                  <div class="mb-2">
+                    <label for="news_image" class="form-label">Upload Image <span style="color: red;">*</span></label>
+                    <nz-upload nzListType="picture-card" [(nzFileList)]="bannerFileList"
+                              [nzShowButton]="bannerFileList.length < 3" (nzChange)="handleBannerFileChange($event)"
+                              [nzAccept]="'image/*'"  >
+                      <div>
+                        <i nz-icon nzType="plus"></i>
+                        Upload image
+                      </div>
+                    </nz-upload>
+
+                    <div *ngIf="postForm.get('image_location')?.touched && postForm.get('image_location')?.invalid" class="text-danger">
+                      Image is required.
+                    </div>
+                  </div>
+                
+                  <div class="mb-2">
+                    <label for="desc" class="form-label">Description</label>
+                    <textarea id="desc" formControlName="desc" class="form-control"
+                        [class.is-invalid]="postForm.get('desc')?.touched && postForm.get('desc')?.invalid"></textarea>
+                  </div>  
+                  <div class="d-flex justify-content-center" style="gap: 10px;">
+                    <button type="submit" class="btn" style="background-color: orange;" [disabled]="formDisabled">Save</button>
+                   <button type="button" class="btn" style="background-color: orange;" (click)="cancelEdit()">Cancel</button>
+  
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </ng-template>  
+      
+      </div>
+  
+      <div class="col-md-2" style="margin-top: 0px;">
+        <app-photoad class="d-none d-md-block"></app-photoad>
+      </div>
+    </div>
+    
+  </div> 

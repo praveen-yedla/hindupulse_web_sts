@@ -1,0 +1,15 @@
+.custom-card {
+    border: 2px solid orange; /* Apply your desired border color */
+  }
+
+  /* Custom image size */
+  .custom-img {
+    height: 150px; 
+    width: 150px;  
+  }
+
+  .custom-img {
+    max-width: 100%;  /* Ensures image doesn't exceed the column width */
+    height: auto;     /* Maintains aspect ratio */
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+  }

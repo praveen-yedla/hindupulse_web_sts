@@ -1,0 +1,85 @@
+.card-custom {
+    margin-bottom: 20px;
+  }
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+  .card h1 {
+    font-size: 20px;
+  }
+  /* .highlight {
+    background-color: #f8f9fa; /* Light background for highlight card */
+    /* border: 1px solid #e9ecef;
+  } */ 
+
+  
+
+  /* third container design */
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.text-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.text-section {
+    text-align: justify;
+}
+.image-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.image-center {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+
+
+
+/* .news-card-container {
+  border-bottom: 1px solid #ccc; /* Horizontal line between cards */
+  /* border-right: 1px solid #ccc;  */
+  /* padding-right: 15px;  */
+/* }  */
+
+.card-custom .card-body {
+  border-right: 2px solid #ddd; 
+  padding-right: 15px; 
+}
+
+
+
+
+
+/* animatuions for the hindupulse  */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+ 

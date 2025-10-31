@@ -1,0 +1,112 @@
+
+
+
+  <div class="container">
+    <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+    type="ball-spin-clockwise">
+  </ngx-spinner>
+      <div class="row">
+        <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+          <app-addspaceright></app-addspaceright>
+          <!-- <div *ngIf="stateData">
+  
+  
+  
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <img
+              *ngFor="let image of stateData.images"
+              [src]="'../../assets/images/' + image"  
+              [alt]="image"
+              class="img-thumbnail rounded shadow-sm w-100 h-50"
+              style="width: 150px; height: 100px; object-fit: fill;"
+            /> 
+  
+  
+            <video
+            *ngFor="let video of stateData.video"
+            [src]="video"
+           
+            class="img-thumbnail rounded shadow-sm w-100  "
+            style="width: 150px; height: 100px; object-fit: cover;"
+            controls
+          ></video>
+            </div>
+          </div> -->
+  
+          
+          
+        </div>
+  
+  
+  
+  
+  
+      
+        <div class="col-12 col-md-8 h-100 mb-5 mt-5">
+          <div class="overflow-auto" style="height: calc(100vh - 150px);">
+            <div *ngFor="let news of newsResults; let i = index" class="mb-3">
+              <div class="card news-card h-100" (click)="readMore(news)" [ngClass]="{ 'visited': news.visited }">
+                <div class="responsive-card-layout">
+                  <div class="image-container">
+                    <img
+                      [src]="news.image_location ? news.image_location : '../../assets/images/modi.jpg'"
+                      class="card-img-top"
+                      alt="{{ news.headline }}"
+                      (error)="handleImageError($event)"
+                    />
+                  </div>
+                  <div class="card-body">
+                    <a (click)="readMore(news)" class="text-decoration-none text-dark">
+                      <h6 class="card-title headline">{{ news.headline }}</h6>
+                      <p class="card-text news-description custom-multi-line-truncate">{{ news.short_description }}</p>
+                      <p class="card-text text-end">{{ news.created_at | date: 'EEEE, d MMMM y, h:mm a' }}</p>
+                      <p class="text-end text-danger"><b>Read More -></b></p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="(i + 1) % 5 === 0" class="w-100" style="margin-bottom: 0px;">
+                <app-add-space></app-add-space>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+  
+        <!-- <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium">
+          <app-photoad></app-photoad>
+        </div> -->
+  
+  
+        <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+          <app-photoad></app-photoad>
+          <!-- <div *ngIf="stateData">
+  
+  
+  
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <img
+              *ngFor="let image of stateData.images1"
+              [src]="'../../assets/images/' + image"  
+              [alt]="image"
+              class="img-thumbnail rounded shadow-sm w-100 h-50"
+              style="width: 150px; height: 100px; object-fit: fill;"
+            /> 
+  
+  
+            <video
+            *ngFor="let video of stateData.video"
+            [src]="video"
+           
+            class="img-thumbnail rounded shadow-sm w-100  "
+            style="width: 150px; height: 100px; object-fit: cover;"
+            controls
+          ></video>
+            </div>
+          </div> -->
+  
+          
+          
+        </div>
+      </div>
+    </div>

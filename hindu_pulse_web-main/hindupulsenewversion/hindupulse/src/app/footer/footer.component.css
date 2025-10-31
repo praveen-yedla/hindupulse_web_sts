@@ -1,0 +1,24 @@
+   .footer-text {
+    font-size: 13px;
+}
+.footersize a {
+    color: orangered;
+}
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 7px 0;
+}
+
+
+@media (max-width: 768px) {
+    .fixed-footer {
+      position: static;
+    }
+  }
+
+
+  
+
+  

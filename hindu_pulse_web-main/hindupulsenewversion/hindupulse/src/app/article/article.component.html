@@ -1,0 +1,171 @@
+
+
+
+
+<div class="container">
+  <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+  type="ball-spin-clockwise">
+</ngx-spinner>
+  <div class="container">
+  <div class="row gx-5">
+    <div class="col-lg-3 col-md-4 col-sm-12">
+      <nav class="navbar navbar-expand-md navbar-light">
+        <button  class=" btn-custom navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#authorListMenu" aria-controls="authorListMenu" aria-expanded="false" aria-label="Toggle navigation" style="margin-top: 20px;">
+              <p style="text-align: center;">Authors </p>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="authorListMenu">
+          <div class="author-list-container mt-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3">
+                <img src="../../assets/images/Hindu_pulse logo.png" class="rounded-circle author-pic" alt="All Authors Icon">
+              </div>
+              <div>
+                <strong (click)="filterByAuthor('')" [ngClass]="{ 'selected-author': selectedAuthor === '' }" style="cursor: pointer;">
+                  All Authors
+                </strong>
+              </div>
+            </div>
+            <div *ngFor="let author of allAuthors"  (click)="filterByAuthor(author.id)" class="d-flex align-items-center mb-3">
+              <div class="me-3">
+                <img *ngIf="author.profile_pic" [src]=" author.profile_pic" class="rounded-circle author-pic" alt="Author Image">
+                <div *ngIf="!author.profile_pic" class="author-initials rounded-circle d-flex align-items-center justify-content-center">
+                  {{ getFirstLetter(author.name) }}
+                </div>
+              </div>
+              <div>
+                <strong class="capitalize" (click)="filterByAuthor(author.id)" [ngClass]="{ 'selected-author': author.id === selectedAuthor }" style="cursor: pointer;">
+                  {{ author.name }}
+                </strong>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="col-lg-9 col-md-8 col-sm-6">
+      
+      <div class="d-flex justify-content-end mb-3 gap-2 mt-4">
+
+
+          <div class="dropdown" style="margin-top: 10px;">
+            <button class="btn btn-orange dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ selectedCategoryName || 'All Categories' }}
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+              <li>
+                <a class="dropdown-item d-flex align-items-center" (click)="onCategorySelect({name: 'All Categories'})">
+                  <span class="ms-2">All Categories</span>
+                </a>
+              </li>
+        
+              <li *ngFor="let category of categories">
+                <a class="dropdown-item d-flex align-items-center" (click)="onCategorySelect(category)" [class.disabled]="category.name === selectedCategoryName">
+                  <img [src]="category.profile_pic ? category.profile_pic : 'assets/default-category.jpg'" class="category-pic" alt="{{ category.name }}">
+                  <span class="ms-2">{{ category.name }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-group">
+            <label for="year">Select Year:</label>
+            <input
+              type="number"
+              class="form-control"
+              id="year"
+              [(ngModel)]="selectedYear"
+              (input)="onYearInput($event)"
+              placeholder="YYYY"
+              min="0"
+              max="9999"
+            />
+          </div>
+          
+          
+        <button class="btn btn-orange mt-4"  (click)="navigateTo('addarticle')">Add Article</button>
+      </div> 
+
+
+     <div class="row no-gutters mb-3 border border-dark rounded">
+        <div class="col-md-4 text-center">
+          <img 
+            [src]="(authorProfile && authorProfile.profile_pic) ? 
+                  authorProfile.profile_pic : 
+                   '../../assets/images/Hindu_pulse logo.png'" 
+            alt="image" 
+            class="rounded-circle p-2 img-fluid img-small">        
+        </div>  
+          <div class="col-md-8 d-flex flex-column justify-content-center p-3">
+            
+            <h4 class="card-title mb-2 text-danger"><b>{{ authorProfile?.name || 'All Authors' }}</b></h4>
+            <p class="card-text">{{ authorProfile?.desc || '' }}</p>
+          </div>
+      </div>  
+
+      <div *ngIf="loading" class="loader-container">
+        <div class="loader"></div>
+      </div>
+
+      <div *ngIf="!loading && filteredArticles.length === 0" class="no-data-message">
+        <p>No data available for the selected filters.</p>
+      </div>
+
+      <div *ngIf="!loading" class="news-scroll-container" [ngStyle]="{'height': responsiveHeight, 'overflow': 'auto'}" style="margin-bottom:auto;">
+        <div class="row row-cols-1 row-cols-md-3 g-3 news-container">
+          <ng-container *ngFor="let news of filteredArticles">
+            <div class="col ">
+              <div class="card news-card  d-flex flex-column"   id="newsinformation"  style="cursor: pointer;" [ngClass]="{ 'visited': news.visited }" (click)="readMore(news)"  [attr.data-id]="news._id">
+                <div class="news-image-container">
+                  <img [src]="getNewsImageSrc(news)" class="news-image"  alt="News Image" >
+                </div>
+                <div  class="card-body d-flex flex-column  justify-content-between"  >
+                  <p class="folder-title news-data" >{{ news.headline }}</p>
+                  <div class="d-flex align-items-center" style="margin-left: -15px;">
+                    <div *ngIf="news.article_user.profile_pic; else initials" class="author-pic-container">
+                      <img [src]="news.article_user.profile_pic" class="rounded-circle author-pic" alt="Author Image" (error)="handleImageError($event)">
+                    </div>
+                    <ng-template #initials>
+                      <div class="author-initials rounded-circle d-flex align-items-center justify-content-center">
+                        {{ getFirstLetter(news.article_user.name) }}
+                      </div>
+                    </ng-template>
+                   <div class="d-flex flex-row">
+                    <div>
+                      <a  class="btn" style="color:rgb(255, 77, 0)">View Article</a>
+                    </div>
+
+                  
+                  
+                  
+                  </div>
+                  </div> 
+                </div>
+              </div>
+            </div>
+          </ng-container>      
+        </div>
+        <div *ngIf="filteredArticles.length > 0" class="pagination-container">
+          <button (click)="onPageChange(page - 1)" [disabled]="page <= 1" aria-label="Previous Page" style="border: none;">
+            <span class="arrow prev" >&#9664;</span> 
+          </button>
+          <span>Page {{ page }} </span>
+          <button (click)="onPageChange(page + 1)" [disabled]="page >= totalPages" aria-label="Next Page" style="border: none;background-color: none;">
+            <span class="arrow next">&#9654;</span> 
+          </button>
+        
+        </div>  
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+

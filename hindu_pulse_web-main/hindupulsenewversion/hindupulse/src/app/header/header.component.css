@@ -1,0 +1,17 @@
+.active-category {
+  font-weight: bold;
+  color: #ffc107 !important; /* Bootstrap's warning/yellow */
+}
+.active-category {
+  font-weight: bold;
+  color: #ffc107 !important; /* Yellow, you can change */
+}
+
+.navbar-nav {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Hide scrollbar on Firefox */
+}
+.navbar-nav::-webkit-scrollbar {
+  display: none; /* Hide scrollbar on Chrome/Safari */
+}
+

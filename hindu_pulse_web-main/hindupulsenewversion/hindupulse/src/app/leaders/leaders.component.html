@@ -1,0 +1,47 @@
+<!-- <p>leaders works!</p> -->
+ 
+
+
+<div class="container">
+    <div class="row">
+      <div class="col-md-2  d-none d-md-block">
+        <app-addspaceright></app-addspaceright>
+        <app-addspaceright></app-addspaceright>
+       
+ 
+      </div>
+<div class="col-md-8">
+    <div class="col-12 col-md-12" style="margin-top: 10px;">
+        <h5 style="color: brown; font-size: 18px; font-weight: bold; letter-spacing: 1px;">Leaders:</h5>
+        <div class="leader-card shadow-sm mb-5" 
+             style="border-radius: 12px; background: linear-gradient(to right, #ffffff, #f8f9fa); 
+                    border: 1px solid #ddd; overflow-y: auto; padding-right: 15px;">
+          <div *ngFor="let leader of leaders" class="d-flex align-items-center p-3 leader-item" 
+               style="transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;">
+            <img
+              [src]="leader.profile_pic || '../../assets/images/ad_dummy_2.jpeg'"
+              alt="Leader"
+              style="height: 60px; width: 60px; border-radius: 50%; margin-right: 15px; object-fit: cover; border: 2px solid #ffc107;"
+            />
+            <div>
+              <p style="margin: 0; font-size: 18px; font-weight: 600; color: #343a40;">{{ leader.name }}</p>
+              <p style="margin: 0; font-size: 14px; color: #6c757d;">{{ leader.desc }}</p>
+              <a [href]="leader.organization_link" target="_blank" 
+                 style="margin: 0; font-size: 14px; color: #007bff; text-decoration: none;">{{ leader.organization_link }}</a>
+            </div>
+          </div>
+        </div>
+      </div> 
+</div>
+
+      <div class="col-md-2  d-none d-md-block">
+        <app-photoad></app-photoad>
+        <app-photoad></app-photoad>
+       
+     
+        
+      </div>
+      
+    </div>
+  </div>
+

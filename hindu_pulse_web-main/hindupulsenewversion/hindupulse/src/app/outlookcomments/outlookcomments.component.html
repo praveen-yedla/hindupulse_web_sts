@@ -1,0 +1,66 @@
+<!-- <p>outlookcomments works!</p>
+<div *ngIf="activeArticleId === cardData._id" class="card mt-3">
+    <div class="card-body">
+      <h5 class="card-title">Comments</h5>
+      <div class="d-flex mb-3">
+        <input [(ngModel)]="newComment"  class="form-control me-2" placeholder="Write a comment...">
+        <button (click)="postComment()"   class="btn btn-orange">Post</button>
+      
+      </div>
+      <div *ngFor="let comment of comments" class="comment mb-3">
+        <div class="d-flex align-items-start mb-2">
+          <div class="profile-pic-container me-2">
+            <img *ngIf="comment.user.profile_pic" 
+                 [src]="comment.user.profile_pic" 
+                 class="rounded-circle" 
+                 alt="Profile Picture" 
+                 style="height: 30px; width: 30px;">
+            <div *ngIf="!comment.user.profile_pic" 
+                 class="profile-initials rounded-circle" 
+                 style="height: 25px; width: 25px; background-color: rgb(229, 88, 12); color: white; text-align: center;">
+              {{ getFirstLetter(comment.user.first_name ||'') }}
+            </div>
+          </div>
+
+          <div class="flex-grow-1">
+            <div class="justify-content-between align-items-center">
+    
+              <p class="capitalize"><strong>{{ comment.user.first_name + ' ' + comment.user.last_name }}</strong></p>
+            </div>
+            <p class="mb-1">{{ comment.body }}</p>
+           
+            <div>
+             
+            </div>
+            <div *ngIf="comment.showReplyForm" class="mb-3">
+              <input [(ngModel)]="comment.replyBody" class="form-control me-2" placeholder="Write a reply...">
+              <button (click)="postReply(comment._id, comment.replyBody)" class="btn btn-orange">Post Reply</button>
+            </div>
+            <div *ngFor="let reply of comment.replies" class="reply ms-5 mb-2">
+              <div class="d-flex align-items-start">
+                <div class="profile-pic-container me-2">
+                  <img *ngIf="reply.user.profile_pic" 
+                       [src]="reply.user.profile_pic" 
+                       class="rounded-circle" 
+                       alt="Profile Picture" 
+                       style="height: 30px; width: 30px;">
+                  <div *ngIf="!reply.user.profile_pic" 
+                       class="profile-initials rounded-circle" 
+                       style="height: 25px; width: 25px; background-color: rgb(229, 88, 12); color: white; text-align: center;">
+                    {{ getFirstLetter(reply.user.first_name || '') }}
+                  </div>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center">
+              
+                    <strong>{{ reply.user.first_name + ' ' + reply.user.last_name }}</strong>
+                  </div>
+                  <p class="mb-1">{{ reply.body }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> 
+    </div> 
+  </div> -->

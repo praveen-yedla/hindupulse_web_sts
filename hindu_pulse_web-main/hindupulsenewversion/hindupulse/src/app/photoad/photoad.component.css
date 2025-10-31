@@ -1,0 +1,29 @@
+/* .image-container {
+    text-align: center; 
+    object-fit: cover;
+    
+  }
+  
+  #banner-image {
+    max-width: 500px; 
+    height: 55vh;
+    display: block; 
+   
+  }
+   */
+/* 
+   .video-custom {
+    margin-top: 10px;
+    height: 100px; 
+    width: 100% ; 
+    object-fit: cover; 
+  } */
+
+
+
+  .video-custom {
+    margin-top: 10px;
+    height: 150px; 
+    width: 200px ; 
+    object-fit: cover; 
+  }

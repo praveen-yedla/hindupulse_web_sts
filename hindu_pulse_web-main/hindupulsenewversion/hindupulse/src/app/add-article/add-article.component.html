@@ -1,0 +1,331 @@
+<div class="container" style="margin-bottom: 20px;">
+  <div class="row">
+    <div class="col-md-2" style="margin-top: 0px;">
+      <app-addspaceright class="d-none d-md-block"></app-addspaceright>
+    </div>
+    <div class="col-md-8" [ngStyle]="{'height': responsiveHeight, 'overflow': 'auto'}">
+      <ng-template [ngIf]="displayName === 'Addnews'">
+        <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+        type="ball-spin-clockwise">
+      </ngx-spinner>
+        <div style="margin-top: 90px;">
+          <div class="card">
+            <div class="card-header" style="background-color: orange;">
+              <h5 class="card-title" style="text-align: center;">Add Article</h5>
+            </div>
+            <div class="card-body">
+              <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+                <div class="mb-2">
+                  <label for="headline" class="form-label">Article Name*</label>
+                  <input type="text" id="name" formControlName="headline" class="form-control" placeholder="Enter the Article Name"
+                  [class.is-invalid]="postForm.get('headline')?.touched && postForm.get('headline')?.invalid" required/>
+                </div>
+
+                
+
+
+                <!-- <div class="mb-2">
+                  <label for="date" class="form-label">Year*</label>
+                  <input type="number" id="date" formControlName="date" class="form-control" placeholder="Enter the Year"
+                    [class.is-invalid]="postForm.get('date')?.touched && postForm.get('date')?.invalid" />
+                </div>  -->
+                <div class="mb-2">
+                  <label for="date" class="form-label">Year*</label>
+                  <input
+                    type="number"
+                    id="date"
+                    formControlName="date"
+                    class="form-control"
+                    placeholder="Enter the Year"
+                    [class.is-invalid]="postForm.get('date')?.touched && postForm.get('date')?.invalid" 
+                  />
+                  <!-- <div *ngIf="postForm.get('date')?.touched && postForm.get('date')?.hasError('required')" class="invalid-feedback">
+                    Year is required.
+                  </div> -->
+                  <div *ngIf="postForm.get('date')?.touched && postForm.get('date')?.hasError('pattern')" class="invalid-feedback">
+                    Year must be a 4-digit number.
+                  </div>
+                </div>
+                
+
+                <div class="mb-2">
+                  <label for="category" class="form-label">Category*</label>
+                  <select id="category" formControlName="category_id" class="form-control"
+                          [class.is-invalid]="postForm.get('category_id')?.touched && postForm.get('category_id')?.invalid">
+                          <option value="" disabled selected>Select the Category</option>
+                    <option *ngFor="let category of newsCategoryOptions" [value]="category.value">{{ category.label }}</option>
+                  </select>
+                </div>
+
+                <div class="mb-2">
+                  <label for="author" class="form-label">Author*</label>(If you are an existing author, please click your name to submit the form) 
+                  <select class="form-control" id="author" formControlName="author_id"
+                          [class.is-invalid]="postForm.get('author_id')?.touched && postForm.get('author_id')?.invalid"
+                          (change)="onAuthorChange($event)">
+                    <option value="" disabled selected>Select the Author</option>
+                    <option *ngFor="let author of authors" [value]="author.id">{{ author.name }}</option>
+                    <option value="add_new">+ Add New Author</option>
+                  </select>  
+                    
+                </div>
+
+
+
+                <div>
+                  <label for="language" class="form-label">Images*</label>
+                  
+                  <nz-upload
+                    nzListType="picture-card"
+                    [(nzFileList)]="bannerFileList"
+                    [nzMultiple]="true"
+                    [nzShowButton]="bannerFileList.length < 1"
+                    (nzChange)="handleBannerFileChange($event)"
+                    [nzAccept]="'image/*'"
+                    (nzRemove)="handleBannerFileRemove($event)"
+                  >
+                    <div >
+                      <i nz-icon nzType="plus"></i>
+                     upload Article image
+                    </div>
+                  </nz-upload>
+                  <div *ngIf="postForm.get('image_location')?.touched && postForm.get('image_location')?.invalid" class="text-danger">
+                    Image is required.
+                  </div>
+                  
+                </div>
+
+                <div class="mb-2">
+                  <label for="desc" class="form-label">Article Description*</label>
+                  <input type="text" id="name" formControlName="desc" class="form-control" placeholder="Enter the Article Description"
+                    [class.is-invalid]="postForm.get('desc')?.touched && postForm.get('desc')?.invalid" />
+                </div>
+
+                <div class="mb-2" style="display: flex;align-items: center;justify-content: center;">
+                  <button type="submit" class="btn " style="background-color: orange;" [disabled]="formDisabled">Submit</button>
+                </div>
+
+    <!-- <div *ngIf="isLoading" class="loader-overlay">
+      <div class="loader"></div>
+    </div> -->
+                </form>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+
+
+
+
+      
+
+      <ng-template [ngIf]="displayName === 'submission'">
+        <div style="margin-top: 90px;">
+          <div *ngIf="submittedData" class="card">
+            <div class="card-header" style="background-color: orange;">
+              <h5 class="card-title" style="text-align: center;">Posted Article</h5>
+            </div>
+            <div class="card-body">
+              <div class="text-end">
+                <button (click)="updatedform()" ><i class="fa fa-edit" style="font-size:16px"></i></button>
+              </div>
+
+
+              <div class="d-flex flex-row justify-content-center align-items-start">
+                <div class="p-3">
+                  <img *ngIf="submittedData.image_location" [src]="'data:image/jpeg;base64,' + submittedData.image_location" 
+                       style="width: 500px; height: 250px;" alt="Main Image">
+                </div>
+               
+              </div>
+              <p><strong>Article Name:</strong> {{ submittedData.headline }}</p>
+              <p><strong>Year:</strong> {{ submittedData.date }}</p>
+              <p><strong>Description:</strong> {{ submittedData.desc }}</p>
+
+
+
+              <div class="button-container"  style="display: flex;align-items: center;justify-content: center;">
+                <button (click)="close()" style="background-color: orange;border: none;">Close</button>
+              </div>
+            </div>
+            <p style="font-weight: bold;">"Thank you for your submission! Your Article  is currently pending review. Our admin will check it soon, and the status will be updated to 'success' once it's approved."</p>
+          </div>
+        </div>
+      </ng-template>
+       
+
+
+      <ng-template [ngIf]="displayName === 'updatedform'" >
+        <div style="margin-top: 90px;">
+          <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+          type="ball-spin-clockwise">
+        </ngx-spinner>
+          <div class="card">
+            <div class="card-header" style="background-color: orange;">
+              <h5 class="card-title" style="text-align: center;">Edit Article</h5>
+            </div>
+            <div class="card-body">
+              <!-- <form [formGroup]="postForm" (ngSubmit)="updateSubmit()">
+                <div class="mb-2">
+                  <label for="name" class="form-label">Article Name</label>
+                  <input type="text" id="name" formControlName="name" class="form-control"
+                    [class.is-invalid]="postForm.get('name')?.touched && postForm.get('name')?.invalid" />
+                </div>
+
+
+
+                <div class="mb-2">
+                  <label for="date" class="form-label">Year</label>
+                  <input type="text" id="date" formControlName="date" class="form-control"
+                    [class.is-invalid]="postForm.get('date')?.touched && postForm.get('date')?.invalid" />
+                </div>
+
+                <div class="mb-2">
+                  <label for="category" class="form-label">Category</label>
+                  <select id="category" formControlName="category_id" class="form-control"
+                          [class.is-invalid]="postForm.get('category_id')?.touched && postForm.get('category_id')?.invalid">
+                    <option *ngFor="let category of newsCategoryOptions" [value]="category.value">{{ category.label }}</option>
+                  </select>
+                </div>
+
+                <div class="mb-2">
+                  <label for="author" class="form-label">Author</label>(If you are an existing author, please click your name to submit the form) 
+                  <select class="form-control" id="author" formControlName="author_id"
+                          [class.is-invalid]="postForm.get('author_id')?.touched && postForm.get('author_id')?.invalid"
+                          (change)="onAuthorChange($event)">
+                    <option *ngFor="let author of authors" [value]="author.id">{{ author.name }}</option>
+                    <option value="add_new">+ Add New Author</option>
+                  </select>  
+                    
+                </div>
+
+                <div class="mb-2">
+                  <label for="pdf_location" class="form-label">PDF Location</label>
+                  <input type="file" id="pdf_location" (change)="onFileChange($event)" class="form-control" />
+                </div>
+
+                <div class="mb-2">
+                  <label for="news_image" class="form-label">Upload Image <span style="color: red;">*</span></label>
+                  <nz-upload nzListType="picture-card" [(nzFileList)]="bannerFileList"
+                            [nzShowButton]="bannerFileList.length < 1" (nzChange)="handleBannerFileChange($event)"
+                            [nzAccept]="'image/*'"  >
+                    <div>
+                          <i nz-icon nzType="plus"></i>
+                      Upload image
+                    </div>
+                  </nz-upload>
+                </div> 
+
+
+
+                <div class="d-flex justify-content-center" style="gap: 10px;">
+                  <button type="submit" class="btn" style="background-color: orange;" [disabled]="formDisabled">Save</button>
+                 <button type="button" class="btn" style="background-color: orange;" (click)="cancelEdit()">Cancel</button>
+
+                </div>
+              </form> -->
+          
+              <form [formGroup]="postForm" (ngSubmit)="updateSubmit()">
+                <!-- <div class="mb-2">
+                  <label for="name" class="form-label">Article Name</label>
+                  <input type="text" id="name" formControlName="name" class="form-control"
+                    [class.is-invalid]="postForm.get('name')?.touched && postForm.get('name')?.invalid" />
+                </div> -->
+
+                <div class="mb-2">
+                  <label for="headline" class="form-label">Article Name*</label>
+                  <input type="text" id="name" formControlName="headline" class="form-control" placeholder="Enter the article name"
+                    [class.is-invalid]="postForm.get('headline')?.touched && postForm.get('headline')?.invalid" />
+                </div>
+
+
+
+                <!-- <div class="mb-2">
+                  <label for="date" class="form-label">Year</label>
+                  <input type="text" id="date" formControlName="date" class="form-control"
+                    [class.is-invalid]="postForm.get('date')?.touched && postForm.get('date')?.invalid" />
+                </div> -->
+                <div class="mb-2">
+                  <label for="date" class="form-label">Year*</label>
+                  <input
+                    type="number"
+                    id="date"
+                    formControlName="date"
+                    class="form-control"
+                    placeholder="Enter the Year"
+                    [class.is-invalid]="postForm.get('date')?.touched && postForm.get('date')?.invalid" 
+                  />
+                  <div *ngIf="postForm.get('date')?.touched && postForm.get('date')?.hasError('required')" class="invalid-feedback">
+                    Year is required.
+                  </div>
+                  <div *ngIf="postForm.get('date')?.touched && postForm.get('date')?.hasError('pattern')" class="invalid-feedback">
+                    Year must be a 4-digit number.
+                  </div>
+                </div>
+
+                <div class="mb-2">
+                  <label for="category" class="form-label">Category</label>
+                  <select id="category" formControlName="category_id" class="form-control"
+                          [class.is-invalid]="postForm.get('category_id')?.touched && postForm.get('category_id')?.invalid">
+                    <option *ngFor="let category of newsCategoryOptions" [value]="category.value">{{ category.label }}</option>
+                  </select>
+                </div>
+
+                <div class="mb-2">
+                  <label for="author" class="form-label">Author</label>(If you are an existing author, please click your name to submit the form) 
+                  <select class="form-control" id="author" formControlName="author_id"
+                          [class.is-invalid]="postForm.get('author_id')?.touched && postForm.get('author_id')?.invalid"
+                          (change)="onAuthorChange($event)">
+                    <option *ngFor="let author of authors" [value]="author.id">{{ author.name }}</option>
+                    <option value="add_new">+ Add New Author</option>
+                  </select>  
+                    
+                </div>
+
+                <!-- <div class="mb-2">
+                  <label for="pdf_location" class="form-label">PDF Location</label>
+                  <input type="file" id="pdf_location" (change)="onFileChange($event)" class="form-control" />
+                </div> -->
+
+                <div class="mb-2">
+                  <label for="news_image" class="form-label">Upload Image <span style="color: red;">*</span></label>
+                  <nz-upload nzListType="picture-card" [(nzFileList)]="bannerFileList"
+                            [nzShowButton]="bannerFileList.length < 1" (nzChange)="handleBannerFileChange($event)"
+                            [nzAccept]="'image/*'"  >
+                    <div>
+                          <i nz-icon nzType="plus"></i>
+                      Upload image
+                    </div>
+                  </nz-upload>
+                  <div *ngIf="postForm.get('image_location')?.touched && postForm.get('image_location')?.invalid" class="text-danger">
+                    Image is required.
+                  </div>
+                </div> 
+
+                <div class="mb-2">
+                  <label for="desc" class="form-label">Article desc*</label>
+                  <input type="text" id="name" formControlName="desc" class="form-control" placeholder="Enter the article description"
+                    [class.is-invalid]="postForm.get('desc')?.touched && postForm.get('desc')?.invalid" />
+                </div>
+
+
+                <div class="d-flex justify-content-center" style="gap: 10px;">
+                  <button type="submit" class="btn" style="background-color: orange;" [disabled]="formDisabled">Save</button>
+                 <button type="button" class="btn" style="background-color: orange;" (click)="cancelEdit()">Cancel</button>
+
+                </div>
+              </form>
+          
+          
+          
+          
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+    <div class="col-md-2" style="margin-top: 0px;">
+      <app-photoad class="d-none d-md-block"></app-photoad>
+    </div>
+  </div>
+</div>

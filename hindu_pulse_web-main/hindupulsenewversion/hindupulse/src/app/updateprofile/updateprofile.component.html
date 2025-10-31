@@ -1,0 +1,111 @@
+
+   <form [formGroup]="editForm" (ngSubmit)="updateProfile()" style="width: 400px;background-color: #F2F2F2;" class="p-4">
+    <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+    type="ball-spin-clockwise">
+  </ngx-spinner>
+    <h4 class="text-center" style="color: orange;">Edit Your Profile</h4>
+    <div class="form-group">
+      <div class="profile-pic-container" formControlName="profile_pic" (click)="triggerFileInput()">
+        <img *ngIf="profileImage; else defaultPic" [src]="'data:image/jpg;base64,' + profileImage" alt="Profile Picture" class="profile-pic" />
+        <ng-template #defaultPic>
+          <div class="profile-pic-placeholder">
+            <span class="plus-icon">+</span>
+          </div>
+        </ng-template>
+        <div class="overlay">
+          <span class="edit-icon">+</span>
+        </div>
+      </div>
+      <input
+        id="profile_pic"
+        type="file"
+        accept="image/*"
+        (change)="onFileChange($event)"
+        style="display: none;"
+        #fileInput
+      />
+      <div *ngIf="editForm.controls['profile_pic'].invalid && editForm.controls['profile_pic'].touched" class="text-danger">
+        Profile Picture is required.
+      </div>
+    </div>
+    <div class="form-group ">
+      <label for="surname">Surname*</label>
+      <input
+        id="surname"
+        formControlName="surname"
+        class="form-control"
+        placeholder="Enter Your Surname"
+        [class.is-invalid]="editForm.get('surname')?.touched && editForm.get('surname')?.invalid"
+      />
+    </div>
+    <div class="form-group ">
+      <label for="full_name">Name*</label>
+      <input
+        id="full_name"
+        formControlName="full_name"
+        class="form-control"
+        placeholder="Enter Your Name"
+        [class.is-invalid]="editForm.get('full_name')?.touched && editForm.get('full_name')?.invalid"
+      />
+    </div>
+    <div class="form-group">
+      <label for="father_name">Father's Name*</label>
+      <input
+        id="father_name"
+        formControlName="father_name"
+        class="form-control"
+        placeholder="Enter Your Father's Name"
+        [class.is-invalid]="editForm.get('father_name')?.touched && editForm.get('father_name')?.invalid"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label for="gender">Gender</label>
+      <select id="gender" formControlName="gender" class="form-control">
+        <option value="" disabled>Select Gender</option>
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+        <option value="OTHER">Other</option>
+      </select>
+      <div *ngIf="editForm.controls['gender'].invalid && editForm.controls['gender'].touched" class="text-danger">
+        Gender is required.
+      </div>
+    </div>
+    <div class="col-md-13">
+      <div class="form-group">
+        <label for="contact_number" class="font-weight-bold">Contact Number*</label>
+        <input
+          id="contact_number"
+          formControlName="contact_number"
+          type="number"
+          class="form-control"
+          placeholder="Enter Your Contact Number"
+          [class.is-invalid]="editForm.get('contact_number')?.touched && editForm.get('contact_number')?.invalid"
+        />
+        <div *ngIf="editForm.controls['contact_number'].invalid && editForm.controls['contact_number'].touched" class="text-danger">
+          <div *ngIf="editForm.controls['contact_number'].hasError('maxLength')">
+            Contact Number cannot be more than 10 digits.
+          </div>
+          <div *ngIf="editForm.controls['contact_number'].hasError('pattern')">
+            Contact Number must be a 10-digit number.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="email">Email*</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="form-control"
+        placeholder="Enter Your Email"
+        [class.is-invalid]="editForm.get('email')?.touched && editForm.get('email')?.invalid"
+        required
+      />
+    </div>
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary" style="background-color: orange; border-color: orange;">Update Profile</button>
+    </div>
+  </form>
+  

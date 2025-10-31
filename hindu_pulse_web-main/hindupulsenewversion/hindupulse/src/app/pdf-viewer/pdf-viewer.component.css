@@ -1,0 +1,117 @@
+/* .pdf-viewer-container {
+    position: relative;
+    width: 50%;
+    height: 70vh; 
+  }
+  
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+   */
+
+
+/* Ensure the parent container (if any) is using flexbox */
+.pdf-viewer-wrapper {
+  display: flex;
+  justify-content: center; 
+  align-items: center;    
+  height: 100vh;           
+}
+
+/* Styling for the PDF viewer container */
+.pdf-viewer-container {
+  position: relative;
+  width: 100%;
+  height:90vh; 
+}
+
+/* Styling for the iframe to fill the container */
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.clickable-text {
+  position: absolute;
+  top: 150px; /* Adjust as needed */
+  left: 100px; /* Adjust as needed */
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+  z-index: 10; /* Ensure it appears above the canvas */
+}
+
+
+
+
+/* Optional styling for text display */
+pre {
+  white-space: pre-wrap; /* Preserve formatting */
+  word-wrap: break-word; /* Break long words */
+}
+
+/* Add any necessary styling for the text viewer here */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pdf-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+@media (max-width: 576px) {
+  .pdf-viewer-container {
+    height: 50vh; 
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .pdf-viewer-container {
+    height: 70vh; 
+  }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+  .pdf-viewer-container {
+    height: 80vh; 
+  }
+}
+
+@media (min-width: 993px) {
+  .pdf-viewer-container {
+    height: 90vh; 
+  }
+}

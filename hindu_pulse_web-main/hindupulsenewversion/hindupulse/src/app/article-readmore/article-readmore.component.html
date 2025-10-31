@@ -1,0 +1,149 @@
+
+
+<div style="overflow: hidden;height: auto;">
+ 
+  <div class="container" style="margin-top: 10px; margin-bottom: 30px;">
+    <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+    type="ball-spin-clockwise">
+  </ngx-spinner>
+    <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-2 mb-3 mb-md-0">
+        <app-addspaceright></app-addspaceright>
+      </div>
+      <div class="col-12 col-md-8" style="height: 800px; overflow: auto;" [ngStyle]="{'height': responsiveHeight, 'overflow': 'auto'}">
+
+        <div class="d-flex justify-content-end">
+          <button class="btn btn-light me-2" (click)="downloadNews(cardData)" style="font-size: 20px;">
+              <i class="fas fa-download"></i>
+          </button>
+          <button class="btn btn-light" (click)="shareNews(cardData)" style="font-size: 20px;">
+              <i class="fas fa-share-alt"></i>
+          </button>
+      </div>
+      <div *ngIf="errorMessage" class="col-12 col-md-12 alert alert-danger mt-5">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+        <div *ngIf="cardData" id="news-card-content" class="news-card" style="border: none;">
+          
+          <h5 class="card-title">{{ cardData.headline }}</h5>
+          <div class="news-image-container">
+            <img [src]="getNewsImageSrc(cardData)"  class="card-img-top"  alt="News Image" >
+          </div>
+          <!-- <img [src]="cardData.image_location ? cardData.image_location : 'assets/modi.jpg'" class="card-img-top" alt="{{ cardData.headline }}" style="box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); border-radius: 8px; margin-top: 25px;margin-bottom: 25px;" (error)="handleImageError($event)"> -->
+          <div class="card-body">
+           <div  style="margin-top: 10px;text-align: center;" >
+          
+            <div class="d-flex w-100">
+              <!-- <p class="mb-0" style="flex-grow: 1; text-align: left;">Listen to this news article now</p> -->
+              <!-- <p class="mb-0" style="text-align: right;">{{ cardData.created_at | date: 'EEEE, d MMMM y, h:mm a' }}</p> -->
+            </div>
+            <!--  -->
+            <!-- <audio *ngIf="cardData.audio_location" controls autoplay muted style="width: 100%; font-size: 30px; margin-top: 10px; margin-bottom: 15px;">
+              <source [src]="cardData.audio_location" type="audio/mpeg">
+              Your browser does not support the audio element.
+          </audio> -->
+          
+                
+            </div> 
+            
+             
+              <!-- <p class="card-text carddescription" [innerHTML]="formatDescription(cardData.desc)"></p> -->
+              <p class="card-text carddescription " (copy)="preventCopy($event)">{{ cardData.desc }}</p>
+            <p class="card-text carddescription text-end">{{ cardData.location }}</p>
+        
+          <div style="display: flex; gap: 10px;">
+              <button 
+                  (click)="toggleComments(cardData._id)" 
+                  style="color: white; background-color: rgb(255, 77, 0); border: none; padding: 10px 20px; border-radius: 5px; font-size: 14px; cursor: pointer; transition: background-color 0.3s ease;">
+                  Comment
+              </button>
+          
+              <button 
+                  class="btn btn-light" 
+                  (click)="shareNews(cardData)"  
+                  style="color: white; background-color: rgb(255, 77, 0); border: none; padding: 10px 20px; border-radius: 5px; font-size: 14px; cursor: pointer; transition: background-color 0.3s ease;">
+                  <i class="fas fa-share-alt"></i> Share
+              </button>
+          </div>
+                  <div *ngIf="activeArticleId === cardData._id" class="card mt-3 mb-5">
+              <div class="card-body">
+                <h5 class="card-title">Comments</h5>
+                <div class="d-flex mb-3">
+                  <input [(ngModel)]="newComment"  #commentInput  class="form-control me-2" placeholder="Write a comment...">
+                  <button (click)="postComment()"   class="btn btn-orange">Post</button>
+                  
+                </div>
+                <div *ngFor="let comment of comments" class="comment mb-3">
+                  <div class="d-flex align-items-start mb-2">
+                    <div class="profile-pic-container me-2">
+                      <div class="profile-pic-container me-2">
+                        <img *ngIf="comment.user.profile_pic" 
+                            [src]=" comment.user.profile_pic" 
+                            class="rounded-circle" 
+                            alt="Profile Picture" 
+                            style="height: 30px; width: 30px;">
+                        <div *ngIf="!comment.user.profile_pic" 
+                            class="profile-initials rounded-circle" 
+                            style="height: 25px; width: 25px; background-color: rgb(229, 88, 12); color: white; text-align: center;">
+                          {{ getFirstLetter(comment.user.surname) }}
+                        </div>
+                      </div> 
+                    </div>
+
+                    <div class="flex-grow-1">
+                      <div class="justify-content-between align-items-center">
+                        <p class="capitalize"><strong>{{ comment.user.surname + ' ' + comment.user.full_name }}</strong></p>
+                      </div>
+                      <p class="mb-1">{{ comment.body }}</p>
+                      <!-- <button (click)="likeComment(comment._id)" class="btn btn-link p-0 text-success m-3">
+                        <i class="fas fa-thumbs-up"></i> 
+                        <p>{{ comment.likes }}</p>
+                      </button>
+                      <button (click)="dislikeComment(comment._id)" class="btn btn-link p-0 text-danger m-3">
+                        <i class="fas fa-thumbs-down"></i>  
+                        <p>{{ comment.dislikes }}</p>
+                      </button> -->
+                      <div>
+                        <button *ngIf="!comment.showReplyForm" class="btn btn-link p-0 text-success" (click)="toggleReply(comment._id)">Reply</button>
+                      </div>
+                      <div *ngIf="comment.showReplyForm" class="mb-3">
+                        <input [(ngModel)]="comment.replyBody" class="form-control me-2" placeholder="Write a reply...">
+                        <button (click)="postReply(comment._id, comment.replyBody)" class="btn btn-orange">Post Reply</button>
+                      </div>
+                      <div *ngFor="let reply of comment.replies" class="reply ms-5 mb-2">
+                        <div class="d-flex align-items-start">
+                          <div class="profile-pic-container me-2">
+                            <img *ngIf="reply.user.profile_pic" 
+                                 [src]="reply.user.profile_pic" 
+                                 class="rounded-circle" 
+                                 alt="Profile Picture" 
+                                 style="height: 30px; width: 30px;">
+                            <div *ngIf="!reply.user.profile_pic" 
+                                 class="profile-initials rounded-circle" 
+                                 style="height: 25px; width: 25px; background-color: rgb(229, 88, 12); color: white; text-align: center;">
+                              {{ getFirstLetter(reply.user.surname || '') }}
+                            </div>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                              <strong>{{ reply.user.surname }}</strong>
+                            </div>
+                            <p class="mb-1">{{ reply.body }}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> 
+              </div> 
+            </div> 
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-2 mb-3 mb-md-0">
+        <app-photoad></app-photoad>
+      </div>
+    </div>
+  </div>
+</div>

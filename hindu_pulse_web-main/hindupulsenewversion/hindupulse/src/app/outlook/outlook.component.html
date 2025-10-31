@@ -1,0 +1,688 @@
+
+
+
+
+<div class="container py-4">
+    <div class="row">
+  
+
+      
+      <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+        <app-addspaceright></app-addspaceright>
+      </div>
+  
+      <div class="col-12 col-md-8">
+        <div class="row mb-4">
+          <div class="d-flex justify-content-center w-100">
+            <div class="text-center flex-grow-1" >
+              <h4 style="color: brown;">{{sub_category_name}}</h4>
+
+            </div>
+            <button class="btn btn-light ms-auto" (click)="shareNews()" style="font-size: 20px;">
+              <i class="fas fa-share-alt"></i>
+            </button>
+          </div>
+        </div>
+        
+        
+     
+        <div class="container my-4">
+          <div class="row">
+            <div class="col-12 col-md-6 mb-4">
+              <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
+                <div class="carousel-indicators">
+                  <ng-container *ngFor="let imageGroup of images; let i = index">
+                    <ng-container *ngFor="let imageUrl of imageGroup.image_location; let j = index">
+                      <button 
+                        type="button" 
+                        [attr.data-bs-target]="'#carouselExampleCaptions'" 
+                        [attr.data-bs-slide-to]="i * imageGroup.image_location.length + j" 
+                        [class.active]="(i === 0 && j === 0)" 
+                        [attr.aria-label]="'Slide ' + (i * imageGroup.image_location.length + j + 1)">
+                      </button>
+                    </ng-container>
+                  </ng-container>
+                </div>
+                <div class="carousel-inner">
+                  <ng-container *ngFor="let imageGroup of images; let i = index">
+                    <ng-container *ngFor="let imageUrl of imageGroup.image_location; let j = index">
+                      <div class="carousel-item" [class.active]="(i === 0 && j === 0)">
+                        <img 
+                          [src]="imageUrl" 
+                          class="d-block w-100" 
+                          alt="{{ imageGroup.name }}" 
+                          style="object-fit: fill; width: 100%; height: 50vh;">
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </div>
+          
+                <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carouselExampleCaptions'" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carouselExampleCaptions'" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              </div>
+            </div>
+  <!-- perious code -->
+      <!-- <div class="col-12 col-md-6 mb-4">
+              <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="1000" data-bs-pause="false">
+                <div class="carousel-indicators">
+                  <ng-container *ngFor="let videoGroup of images; let i = index">
+                    <ng-container *ngFor="let videoUrl of videoGroup.media; let j = index">
+                      <button 
+                        type="button" 
+                        [attr.data-bs-target]="'#carouselExampleCaptions'" 
+                        [attr.data-bs-slide-to]="i * videoGroup.media.length + j" 
+                        [class.active]="(i === 0 && j === 0)" 
+                        [attr.aria-label]="'Slide ' + (i * videoGroup.media.length + j + 1)">
+                      </button>
+                    </ng-container>
+                  </ng-container>
+                </div>
+                <div class="carousel-inner">
+                  <ng-container *ngFor="let videoGroup of images; let i = index">
+                    <ng-container *ngFor="let videoUrl of videoGroup.media; let j = index">
+                      <div class="carousel-item" [class.active]="(i === 0 && j === 0)">
+                 
+                        <a [href]="videoUrl" target="_blank" style="text-decoration: none;">
+                          <div class="video-placeholder" style="position: relative; width: 100%; height: 30vh; background-color: #000; display: flex; justify-content: center; align-items: center;">
+                            <iframe 
+                            class="embed-responsive-item" 
+                            [src]="getSafeUrl(videoUrl)" 
+                            allowfullscreen 
+                            style="object-fit: fill; width: 100%; height: 30vh;">
+                          </iframe>
+                            
+                          </div>
+                          <div class="video-details mt-3" style="object-fit: fill; width: 100%; height: 20vh;">
+                            <h5>{{ videoGroup.name }}</h5>
+                            <p style="color: black;">{{ videoGroup.desc }}</p>
+                          </div>
+                        </a>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </div>
+            
+                <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carouselExampleCaptions'" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carouselExampleCaptions'" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              </div>
+            </div>  
+            -->
+          
+             <div class="col-12 col-md-6 mb-4">
+              <div>
+                <div class="col-md-12 d-flex flex-column mt-auto" style="width: 100%;">
+                  <div
+                    id="newsCarousel"
+                    class="carousel slide"
+                    data-bs-ride="carousel"
+                    data-bs-interval="1000"
+                    style="width: 100%; border: 1px solid #ddd;"
+                  >
+                    <div class="carousel-indicators">
+                      <ng-container *ngFor="let video of sanitizedVideos; let i = index">
+                        <button
+                          type="button"
+                          data-bs-target="#newsCarousel"
+                          [attr.data-bs-slide-to]="i"
+                          [class.active]="i === 0"
+                          [attr.aria-label]="'Slide ' + (i + 1)"
+                        ></button>
+                      </ng-container>
+                    </div>
+            
+                    <div class="carousel-inner">
+                      <ng-container *ngFor="let video of sanitizedVideos; let i = index">
+                        <div [class]="i === 0 ? 'carousel-item active' : 'carousel-item'">
+                          <div  style="position: relative; width: 100%; height: 30vh; background-color: #000; display: flex; justify-content: center; align-items: center;">
+                            <iframe
+                            [src]="video"
+                            class="d-block w-100"
+                            style="height: 30vh; border: none;"
+                            allowfullscreen
+                            title="YouTube video player"
+                          ></iframe>
+                          </div>
+                         
+                          <!-- <div *ngFor="let video of images;"  style="object-fit: fill; width: 100%; height: 20vh;">
+                            <h5>{{ video.name }}</h5>
+                            <p style="color: black;">{{ video.desc }}</p>
+                          </div> -->
+                        </div>
+                        
+                      </ng-container>
+                      
+                    </div>
+            
+                    <button
+                      class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#newsCarousel"
+                      data-bs-slide="prev"
+                    >
+                      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button
+                      class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#newsCarousel"
+                      data-bs-slide="next"
+                    >
+                      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                    <div *ngFor="let video of images;">
+                      <h6>{{ video.name }}</h6>
+                      <p style="color: black;">{{ video.desc }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>   
+           
+          
+            
+          
+            </div>
+        </div>
+   
+        
+        
+        
+          <div class="container">
+             <div class="row">
+              <h1 style="font-size: 24px;color: brown; text-transform: uppercase; letter-spacing: 1px; text-align: center;">
+                 Global Working Group
+              </h1>
+              <!-- <div class="col-12  col-md-6" style="margin-top: 10px;">
+                <h5 style="color: brown; font-size: 18px; font-weight: bold; letter-spacing: 1px;">Leaders:</h5>
+                <div class="leader-card shadow-sm mb-3" (click)="leaders_navigate()"
+                     style="border-radius: 12px; background: linear-gradient(to right, #ffffff, #f8f9fa); 
+                            border: 1px solid #ddd; overflow-y: auto; height: auto; padding-right: 15px; cursor: pointer;">
+                  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px;">
+                    <div *ngFor="let leader of leaders" class="leader-item" style="text-align: center;">
+                      <img 
+                        [src]="leader.profile_pic || '../../assets/images/ad_dummy_2.jpeg'"
+                        alt="Leader"
+                        style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #ffc107;"/>
+                    
+                        <div style="margin-top: 5px; font-size: 14px; font-weight: bold; color: #333;">
+                          {{ leader.name || 'Unknown' }}
+                        </div>
+                      </div>
+                  </div>
+                </div>
+              </div> -->
+              
+
+              <div class="col-12 col-md-6 mt-2">
+                <h5 class="text-brown fw-bold" style="font-size: 18px; letter-spacing: 1px;">Leaders:</h5>
+                <div class="leader-card shadow-sm mb-3" (click)="leaders_navigate()"
+                     style="border-radius: 12px; background: linear-gradient(to right, #ffffff, #f8f9fa); 
+                            border: 1px solid #ddd; overflow-y: auto; height: auto; padding: 10px; cursor: pointer;">
+                  <div class="row g-3">
+                    <div *ngFor="let leader of leaders" class="col-4 col-md-3 col-lg-3 text-center">
+                      <img 
+                        [src]="leader.profile_pic || '../../assets/images/ad_dummy_2.jpeg'"
+                        alt="Leader"
+                        class="img-fluid rounded-circle border border-warning"
+                        style="height: 60px; width: 60px; object-fit: cover;"/>
+                      <div class="mt-1 fw-bold text-dark" style="font-size: 14px;">
+                        {{ leader.name || 'Unknown' }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+  
+          <div class="col-12 col-md-6" style="margin-top: 10px;">
+            <h5 style="color: brown; font-size: 18px; font-weight: bold; letter-spacing: 1px;">Organizations</h5>
+            <div class="card" style="padding: 20px;  cursor: pointer;" (click)="organization_navigate()">
+              <div class="grid-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div class="grid-item" style="text-align: center; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+                  <p style="margin: 15px 0; font-weight: bold; font-size: 16px;">Human Rights</p>
+                  <img src="../../assets/images/humanrights.jpg" alt="Logo 1" class="logo" style="width: 90px; height: 90px; object-fit: fill; border-radius: 5px;">
+                </div>
+                <div class="grid-item" style="text-align: center; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+                  <p style="margin: 15px 0; font-weight: bold; font-size: 16px;">Media</p>
+                  <img src="../../assets/images/HINDU PULSE logo.png" alt="Logo 2" class="logo" style="width: 90px; height: 90px; object-fit: fill; border-radius: 5px;">
+                </div>
+                <div class="grid-item" style="text-align: center; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+                  <p style="margin: 15px 0; font-weight: bold; font-size: 16px;">NPO</p>
+                  <img src="../../assets/images/NPO_IMAGE.webp" alt="Logo 3" class="logo" style="width: 90px; height: 90px; object-fit: fill; border-radius: 5px;">
+                </div>
+                <div class="grid-item" style="text-align: center; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+                  <p style="margin: 15px 0; font-weight: bold; font-size: 16px;">Legal</p>
+                  <img src="../../assets/images/legal-2.JPG" alt="Logo 4" class="logo" style="width: 90px; height: 90px; object-fit: fill; border-radius: 5px;">
+                </div>
+              </div>
+            </div> 
+
+            
+          </div>
+        </div>
+
+        </div>
+        
+      </div>
+
+          
+      <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+        <app-photoad></app-photoad>
+      </div>
+    </div>
+  </div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h5>Post comments</h5>
+  <div class="d-flex align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+    
+      <input
+        [(ngModel)]="newComment"
+        class="form-control me-3 border-primary"
+        placeholder="Write a comment..."
+      />
+      <button (click)="postComment()" class="btn btn-primary btn-sm">Post</button>
+    </div>
+    </div>
+
+
+  </div>
+
+</div>
+
+
+  <div class="container">
+    <div class="row">
+      <div class="col-12 d-flex flex-row justify-content-end">
+        <button (click)="toggleComments()" class="btn btn-secondary" style="text-align: center;"> View Comments</button>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+  <div class="container my-4 p-4 bg-light rounded shadow"  *ngIf="showComments">
+    <h4 class="mb-4   fw-bold " style="color: brown;">Comments</h4>
+    
+    <!-- Input Section -->
+    <!-- <div class="d-flex align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+      <input
+        [(ngModel)]="newComment"
+        class="form-control me-3 border-primary"
+        placeholder="Write a comment..."
+      />
+      <button (click)="postComment()" class="btn btn-primary btn-sm">Post</button>
+    </div> -->
+  
+    <!-- Comment Section -->
+    <div *ngFor="let comment of comments" class="mb-4 p-3 bg-white rounded shadow-sm">
+      <div class="d-flex align-items-start">
+        <img
+          [src]="comment.user.profile_pic || 'assets/placeholder-profile.png'"
+          alt="Profile Pic"
+          class="rounded-circle border border-primary me-3"
+          width="50"
+          height="50"
+        />
+        <div class="flex-grow-1">
+          <h6 class="mb-1 fw-bold text-dark">
+            {{ comment.user.first_name }} {{ comment.user.last_name }}
+          </h6>
+          <p class="mb-2 text-muted">{{ comment.body }}</p>
+  
+          <!-- Like and Dislike Buttons -->
+          <div class="d-flex align-items-center">
+            <!-- <button 
+              (click)="likeComment(comment._id)" 
+              class="btn btn-link text-success me-3 p-0"
+              title="Like"
+            >
+              <i class="fas fa-thumbs-up me-1"></i>{{ comment.likes }}
+            </button>
+            <button 
+              (click)="dislikeComment(comment._id)" 
+              class="btn btn-link text-danger me-3 p-0"
+              title="Dislike"
+            >
+              <i class="fas fa-thumbs-down me-1"></i>{{ comment.dislikes }}
+            </button> -->
+            <button 
+              *ngIf="!comment.showReplyForm" 
+              class="btn btn-link text-primary p-0" 
+              (click)="toggleReply(comment._id)"
+            >
+              <i class="fas fa-reply me-1"></i>Reply
+            </button>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Reply Form -->
+      <div *ngIf="comment.showReplyForm" class="mt-3 ms-5">
+        <div class="d-flex">
+          <input 
+            [(ngModel)]="comment.replyBody" 
+            class="form-control border-primary me-2" 
+            placeholder="Write a reply..."
+          />
+          <button 
+            (click)="postReply(comment._id, comment.replyBody)" 
+            class="btn btn-warning btn-sm text-white"
+          >
+            Post Reply
+          </button>
+        </div>
+      </div>
+  
+      <!-- Replies -->
+      <div *ngFor="let reply of comment.replies" class="mt-3 ms-5">
+        <div class="d-flex align-items-start bg-light p-2 rounded shadow-sm">
+          <img
+            [src]="reply.user.profile_pic || 'assets/placeholder-profile.png'"
+            alt="Profile Pic"
+            class="rounded-circle border border-secondary me-3"
+            width="40"
+            height="40"
+          />
+          <div>
+            <h6 class="mb-1 fw-bold text-secondary">
+              {{ reply.user.first_name }} {{ reply.user.last_name }}
+            </h6>
+            <p class="mb-0 text-muted">{{ reply.body }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+
+  
+  
+  
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h1 style="text-align: center;color: brown">News Articles</h1>
+        </div>
+      </div>
+    </div>
+<!-- 
+    <div class="container">
+      <div class="row">
+        <div class="col-md-2">
+          <app-addspaceright></app-addspaceright>
+          <app-addspaceright></app-addspaceright>
+        </div>
+        <div class="col-md-8">
+         
+          <ng-container *ngFor="let temple of newsdata; let i = index">
+            <div class="col mt-4 w-100 mb-5">
+              <div class="card news-card" [ngClass]="{ 'visited': temple.visited }" style="overflow: hidden;">
+                <div class="d-flex flex-md-row flex-column align-items-start">
+                 
+                  <div
+                    class="image-container mt-4 ms-3 d-none d-sm-block"
+                    (click)="readMore(temple)"
+                  >
+                    <img
+                      [src]="temple.image_location || '../../assets/images/modi.jpg'"
+                      class="card-img-top"
+                      alt="{{ temple.headline }}"
+                      style="height: 100px; width: 100px;"
+                      (error)="handleImageError($event)"
+                    />
+                  </div>
+                
+                  <div
+                    class="image-container w-100 d-block d-md-none"
+                    (click)="readMore(temple)"
+                  >
+                    <img
+                      [src]="temple.image_location || '../../assets/images/modi.jpg'"
+                      class="card-img-top"
+                      alt="{{ temple.headline }}"
+                      [ngStyle]="{
+                        width: isSmallDevice() ? '100%' : '100px',
+                        height: isSmallDevice() ? 'auto' : '100px',
+                        objectFit: isSmallDevice() ? 'cover' : 'contain'
+                      }"
+                      (error)="handleImageError($event)"
+                    />
+                  </div>
+    
+                 
+                 
+                  <div class="card-body d-block d-md-none">
+                    
+                    <h5 class="card-title news-description ">{{ temple.headline }}</h5>
+                    
+                    <p class="card-text text-muted">
+                      {{ temple.created_at | date: 'EEEE, d MMMM y, h:mm a' }}
+                    </p>
+                    <a
+                      (click)="readMore(temple)"
+                      style="color: rgb(239, 77, 12); text-decoration: none; font-weight: bold;"
+                    >
+                      Read More ->
+                    </a>
+                  </div>
+                  <div class="card-body d-none d-sm-block">
+                    
+                    <h5 class="card-title news-description ">{{ temple.headline }}</h5>
+                    <p class="card-text news-description ">{{ temple.desc }}</p>
+                    <p class="card-text text-muted">
+                      {{ temple.created_at | date: 'EEEE, d MMMM y, h:mm a' }}
+                    </p>
+                    <a
+                      (click)="readMore(temple)"
+                      style="color: rgb(239, 77, 12); text-decoration: none; font-weight: bold;"
+                    >
+                      Read More ->
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+           
+            <div *ngIf="(i + 1) % 5 === 0" class="w-100" style="margin-bottom: 0px;">
+              <app-add-space></app-add-space>
+            </div>
+          </ng-container>
+        </div>
+        <div class="col-md-2">
+          <app-photoad></app-photoad>
+          <app-photoad></app-photoad>
+          
+        </div>
+      </div>
+
+    </div> -->
+  
+    <div class="container">
+      <ngx-spinner bdOpacity=0.9 bdColor="rgba(51, 51, 51, 0.8)" size="medium" color="#fff"
+      type="ball-spin-clockwise">
+    </ngx-spinner>
+        <div class="row">
+          <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+            <app-addspaceright></app-addspaceright>
+            <!-- <div *ngIf="stateData">
+    
+    
+    
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <img
+                *ngFor="let image of stateData.images"
+                [src]="'../../assets/images/' + image"  
+                [alt]="image"
+                class="img-thumbnail rounded shadow-sm w-100 h-50"
+                style="width: 150px; height: 100px; object-fit: fill;"
+              /> 
+    
+    
+              <video
+              *ngFor="let video of stateData.video"
+              [src]="video"
+             
+              class="img-thumbnail rounded shadow-sm w-100  "
+              style="width: 150px; height: 100px; object-fit: cover;"
+              controls
+            ></video>
+              </div>
+            </div> -->
+    
+            
+            
+          </div>
+    
+    
+    
+    
+    
+          <!-- <div class="col-12 col-md-8 mt-3">
+            <div class="row h-100">
+              <div class="col-12 h-100">
+                <div class="overflow-auto" style="height: calc(100vh - 150px);">
+                  <div *ngFor="let news of state; let i = index" class="mb-3">
+                    <div class="card news-card h-100" (click)="readMore(news)">
+                      <div class="d-flex align-items-start">
+                        <div class="image-container mt-3 ms-3">
+                          <img 
+                            [src]="news.image_location ? news.image_location : '../../assets/images/modi.jpg'" 
+                            class="card-img-top rounded-circle" 
+                            alt="{{ news.headline }}" 
+                            style="height: 100px; width: 100px;" 
+                            (error)="handleImageError($event)">
+                        </div>
+                        <div class="card-body d-flex flex-column justify-content-between">
+                          <div>
+                            <a  class="text-decoration-none text-dark">
+                              <h6 class="card-title headline">{{ news.headline }}</h6>
+                              <p class="card-text news-description custom-multi-line-truncate">{{ news.desc }}</p>
+                              <p class="card-text text-end">{{ news.created_at | date: 'EEEE, d MMMM y, h:mm a' }}</p>
+                              <p class="text-end text-danger"><b>Read More -></b></p>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div *ngIf="(i + 1) % 5 === 0" class="w-100" style="margin-bottom: 0px;">
+                      <app-add-space></app-add-space>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+          
+    
+          <div class="col-12 col-md-8 h-100 mb-5 mt-5">
+            <div class="overflow-auto" style="height: calc(100vh - 150px);">
+              <div *ngFor="let news of newsdata; let i = index" class="mb-3">
+                <div class="card news-card h-100" (click)="readMore(news)" [ngClass]="{ 'visited': news.visited }">
+                  <div class="responsive-card-layout">
+                    <div class="image-container">
+                      <img
+                        [src]="news.image_location ? news.image_location : '../../assets/images/modi.jpg'"
+                        class="card-img-top"
+                        alt="{{ news.headline }}"
+                        (error)="handleImageError($event)"
+                      />
+                    </div>
+                    <div class="card-body">
+                      <a (click)="readMore(news)" class="text-decoration-none text-dark">
+                        <h6 class="card-title headline">{{ news.headline }}</h6>
+                        <p class="card-text news-description custom-multi-line-truncate">{{ news.short_description }}</p>
+                        <p class="card-text text-end">{{ news.created_at | date: 'EEEE, d MMMM y, h:mm a' }}</p>
+                        <p class="text-end text-danger"><b>Read More -></b></p>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="(i + 1) % 5 === 0" class="w-100" style="margin-bottom: 0px;">
+                  <app-add-space></app-add-space>
+                </div>
+              </div>
+            </div>
+          </div>
+    
+    
+          <!-- <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium">
+            <app-photoad></app-photoad>
+          </div>  -->
+    
+    
+          <div class="col-12 col-md-2 d-none d-md-flex justify-content-center hide-on-medium mt-4 ">
+            <!-- <app-addspaceright></app-addspaceright> -->
+            <app-photoad></app-photoad>
+            <!-- <div *ngIf="category">
+    
+    
+    
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <img
+                *ngFor="let image of stateData.images1"
+                [src]="'../../assets/images/' + image"  
+                [alt]="image"
+                class="img-thumbnail rounded shadow-sm w-100 h-50"
+                style="width: 150px; height: 100px; object-fit: fill;"
+              /> 
+    
+    
+              <video
+              *ngFor="let video of stateData.video"
+              [src]="video"
+             
+              class="img-thumbnail rounded shadow-sm w-100  "
+              style="width: 150px; height: 100px; object-fit: cover;"
+              controls
+            ></video>
+              </div>
+            </div> -->
+    
+            
+            
+          </div>
+        </div>
+      </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  
+  
